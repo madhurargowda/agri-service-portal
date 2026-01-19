@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri Service Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style> body { font-family: 'Poppins', sans-serif; } </style>
+</head>
+<body class="bg-gray-100">
+
+  <nav class="bg-green-700 text-white p-4 shadow-md">
+    <h1 class="text-xl font-semibold">🌱 Agri Service Portal</h1>
+  </nav>
+
+  <div class="max-w-lg mx-auto mt-6 p-6 bg-white rounded-xl shadow-lg">
+    <h2 class="text-2xl font-semibold mb-4 text-gray-800">Submit Service Request</h2>
+
+    <form id="requestForm" class="space-y-4">
+      <input class="w-full p-3 border rounded-md" name="name" placeholder="Farmer Name" required>
+      <input class="w-full p-3 border rounded-md" name="phone" placeholder="Phone Number" required>
+      <input class="w-full p-3 border rounded-md" name="location" placeholder="Village / Location" required>
+      <select class="w-full p-3 border rounded-md" name="service" required>
+        <option>Tractor</option>
+        <option>Labour</option>
+        <option>Pest Control</option>
+        <option>Fertilizer Supply</option>
+        <option>Crop Advisory</option>
+      </select>
+      <textarea class="w-full p-3 border rounded-md" name="notes" placeholder="Notes (Optional)"></textarea>
+      <button class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-md font-semibold transition">
+        Submit Request
+      </button>
+    </form>
+
+    <p id="successMsg" class="text-green-600 font-medium mt-3 hidden">✔ Request Submitted Successfully!</p>
+  </div>
+
+  <!-- Firebase v8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6jL-P-qoFTuxForrySDsyhN0yVsj-Lgk",
+      authDomain: "agritech-mini.firebaseapp.com",
+      projectId: "agritech-mini",
+      storageBucket: "agritech-mini.firebasestorage.app",
+      messagingSenderId: "965990642503",
+      appId: "1:965990642503:web:74d355018d9bd16223d262",
+      measurementId: "G-VBGTYE6Q3W"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    document.getElementById("requestForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      await db.collection("requests").add(data);
+      document.getElementById("successMsg").classList.remove("hidden");
+      setTimeout(() => location.reload(), 1500);
+    });
+  </script>
+</body>
+</html>
